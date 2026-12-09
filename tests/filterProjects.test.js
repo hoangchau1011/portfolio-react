@@ -51,3 +51,76 @@ test('Xử lý khi không tìm thấy dự án', () => {
         []
     );
 });
+
+test('Tìm kiếm nhiều từ khóa', () => {
+    assert.deepEqual(
+        filterProjects(
+            projects,
+            'all',
+            'React Vite'
+        ).map(p => p.id),
+        [1]
+    );
+});
+
+test('Sắp xếp tên dự án A-Z', () => {
+    const result = filterProjects(
+        projects,
+        'all',
+        '',
+        'az'
+    );
+
+    const names = result.map(p => p.name);
+
+    assert.deepEqual(
+        names,
+        [...names].sort((a, b) =>
+            a.localeCompare(b, 'vi')
+        )
+    );
+});
+
+test('Sắp xếp tên dự án Z-A', () => {
+    const result = filterProjects(
+        projects,
+        'all',
+        '',
+        'za'
+    );
+
+    const names = result.map(p => p.name);
+
+    assert.deepEqual(
+        names,
+        [...names].sort((a, b) =>
+            b.localeCompare(a, 'vi')
+        )
+    );
+});
+
+test('Kết hợp lọc và sắp xếp dự án', () => {
+    const result = filterProjects(
+        projects,
+        'IoT',
+        '',
+        'az'
+    );
+
+    assert.deepEqual(
+        result.map(p => p.id),
+        [2, 4]
+    );
+});
+
+test('Sắp xếp không làm thay đổi dữ liệu gốc', () => {
+    const original = projects.map(p => p.id);
+
+    filterProjects(projects, 'all', '', 'za');
+    filterProjects(projects, 'all', '', 'category');
+
+    assert.deepEqual(
+        projects.map(p => p.id),
+        original
+    );
+});

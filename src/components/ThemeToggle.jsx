@@ -43,7 +43,13 @@ export default function ThemeToggle() {
         <button
             className="icon-button"
             type="button"
-            onClick={() => setDark(v => !v)}
+            onClick={() => {
+                document.documentElement.classList.add(
+                    'theme-transition-enabled'
+                );
+
+                setDark(v => !v);
+            }}
             aria-label={
                 dark
                     ? 'Chuyển sang giao diện sáng'

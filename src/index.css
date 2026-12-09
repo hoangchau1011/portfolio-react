@@ -2133,3 +2133,2487 @@ html {
   padding: 8px 16px;
   font-size: 14px;
 }
+
+/* =================================
+   SCROLL REVEAL EFFECT
+================================= */
+
+.scroll-reveal {
+  opacity: 0;
+  translate: 0 25px;
+
+  transition:
+    opacity 0.7s ease,
+    translate 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.scroll-reveal.reveal-visible,
+.scroll-reveal:focus-within {
+  opacity: 1;
+  translate: 0 0;
+}
+
+/* Hiệu ứng nhẹ hơn trên điện thoại */
+
+@media (max-width: 768px) {
+  .scroll-reveal {
+    translate: 0 15px;
+
+    transition:
+      opacity 0.5s ease,
+      translate 0.5s ease;
+  }
+
+  .scroll-reveal.reveal-visible,
+  .scroll-reveal:focus-within {
+    translate: 0 0;
+  }
+}
+
+/* Hỗ trợ hạn chế chuyển động */
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-reveal {
+    opacity: 1;
+    translate: none;
+    transition: none;
+  }
+}
+
+/* =================================
+   SPOTLIGHT EFFECT
+================================= */
+
+.project-card,
+.skill-card,
+.repo-card:not(.skeleton) {
+  position: relative;
+  overflow: hidden;
+
+  --spotlight-x: 50%;
+  --spotlight-y: 50%;
+  --spotlight-color: #a78bfa;
+  --spotlight-radius: 180px;
+  --spotlight-opacity: 16%;
+}
+
+/* Màu riêng cho từng nhóm kỹ năng */
+
+.skill-card {
+  --spotlight-color: var(--skill-color, #a78bfa);
+}
+
+/* Màu cho các thẻ GitHub */
+
+.repo-card {
+  --spotlight-color: #c084fc;
+}
+
+/* Lớp ánh sáng */
+
+.project-card::after,
+.skill-card::after,
+.repo-card:not(.skeleton)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  border-radius: inherit;
+
+  background: radial-gradient(circle var(--spotlight-radius) at var(--spotlight-x) var(--spotlight-y),
+
+      color-mix(in srgb,
+        var(--spotlight-color) var(--spotlight-opacity),
+        transparent),
+
+      transparent 100%);
+
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+/* Kích hoạt ánh sáng */
+
+.spotlight-active:hover::after {
+  opacity: 1;
+}
+
+/* Dark Mode */
+
+.dark .project-card,
+.dark .skill-card,
+.dark .repo-card {
+  --spotlight-opacity: 22%;
+}
+
+/* Tắt hiệu ứng trên thiết bị cảm ứng */
+
+@media (hover: none),
+(prefers-reduced-motion: reduce) {
+
+  .project-card::after,
+  .skill-card::after,
+  .repo-card:not(.skeleton)::after {
+    display: none;
+  }
+}
+
+/* =================================
+   3D TILT EFFECT
+================================= */
+
+.project-card,
+.skill-card,
+.repo-card:not(.skeleton) {
+  --rotate-x: 0deg;
+  --rotate-y: 0deg;
+
+  transform-origin: center;
+
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease,
+    background-color 0.3s ease;
+}
+
+/* Kết hợp 3D Tilt và hiệu ứng hover */
+
+.project-card.spotlight-active:hover,
+.skill-card.spotlight-active:hover,
+.repo-card.spotlight-active:not(.skeleton):hover {
+  transform:
+    perspective(1000px) translateY(-5px) rotateX(var(--rotate-x)) rotateY(var(--rotate-y));
+
+  transition:
+    transform 0.12s ease-out,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+}
+
+/* Hiệu ứng bóng đổ */
+
+.project-card.spotlight-active:hover {
+  box-shadow: 0 14px 30px #8b5cf625;
+}
+
+.skill-card.spotlight-active:hover {
+  box-shadow: 0 14px 30px color-mix(in srgb,
+      var(--skill-color, #8b5cf6) 20%,
+      transparent);
+}
+
+.repo-card.spotlight-active:hover {
+  box-shadow: 0 14px 30px #a855f725;
+}
+
+/* Dark Mode */
+
+.dark .project-card.spotlight-active:hover,
+.dark .skill-card.spotlight-active:hover,
+.dark .repo-card.spotlight-active:hover {
+  box-shadow: 0 14px 30px #00000030;
+}
+
+/* Tắt 3D Tilt trên thiết bị cảm ứng */
+
+@media (hover: none),
+(prefers-reduced-motion: reduce) {
+
+  .project-card.spotlight-active:hover,
+  .skill-card.spotlight-active:hover,
+  .repo-card.spotlight-active:hover {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .project-card,
+  .skill-card,
+  .repo-card:not(.skeleton) {
+    transition: none;
+  }
+}
+
+/* =================================
+   ANIMATED PASTEL BACKGROUND
+================================= */
+
+:root {
+  --pastel-purple: #c4b5fd;
+  --pastel-pink: #f9a8d4;
+  --pastel-blue: #93c5fd;
+
+  --pastel-intensity: 0.55;
+  --card-opacity: 84%;
+}
+
+:root.dark {
+  --pastel-purple: #8069b0;
+  --pastel-pink: #a56896;
+  --pastel-blue: #6085b0;
+
+  --pastel-intensity: 0.38;
+  --card-opacity: 88%;
+}
+
+#root {
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+}
+
+.animated-background {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+
+  overflow: hidden;
+  pointer-events: none;
+
+  opacity: var(--pastel-intensity);
+  transition: opacity 0.5s ease;
+}
+
+.pastel-blob {
+  position: absolute;
+
+  width: clamp(350px, 55vw, 850px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+
+/* Tím pastel */
+
+.blob-purple {
+  top: -20%;
+  left: -15%;
+
+  background: radial-gradient(circle,
+      var(--pastel-purple),
+      transparent 70%);
+
+  animation: pastelPurple 18s ease-in-out infinite alternate;
+}
+
+/* Hồng pastel */
+
+.blob-pink {
+  top: 10%;
+  right: -20%;
+
+  background: radial-gradient(circle,
+      var(--pastel-pink),
+      transparent 70%);
+
+  animation: pastelPink 22s ease-in-out infinite alternate;
+}
+
+/* Xanh pastel */
+
+.blob-blue {
+  bottom: -35%;
+  left: 25%;
+
+  background: radial-gradient(circle,
+      var(--pastel-blue),
+      transparent 70%);
+
+  animation: pastelBlue 25s ease-in-out infinite alternate;
+}
+
+/* ===== BACKGROUND ANIMATIONS ===== */
+
+@keyframes pastelPurple {
+  from {
+    transform: translate(0, 0) scale(1);
+  }
+
+  to {
+    transform: translate(12vw, 15vh) scale(1.15);
+  }
+}
+
+@keyframes pastelPink {
+  from {
+    transform: translate(0, 0) scale(1.05);
+  }
+
+  to {
+    transform: translate(-12vw, 20vh) scale(1.2);
+  }
+}
+
+@keyframes pastelBlue {
+  from {
+    transform: translate(0, 0) scale(1);
+  }
+
+  to {
+    transform: translate(-10vw, -18vh) scale(1.15);
+  }
+}
+
+/* ===== TRANSLUCENT CARDS ===== */
+
+.profile-panel,
+.project-card {
+  background: color-mix(in srgb,
+      var(--surface) var(--card-opacity),
+      transparent);
+}
+
+/* Kỹ năng */
+
+.skill-card {
+  background: linear-gradient(145deg,
+
+      color-mix(in srgb,
+        var(--surface) var(--card-opacity),
+        transparent),
+
+      color-mix(in srgb,
+        var(--skill-color, #8b5cf6) 10%,
+        color-mix(in srgb,
+          var(--surface) var(--card-opacity),
+          transparent)));
+}
+
+/* GitHub */
+
+.repo-card:not(.skeleton) {
+  background: linear-gradient(145deg,
+
+      color-mix(in srgb,
+        var(--surface) var(--card-opacity),
+        transparent),
+
+      color-mix(in srgb,
+        var(--accent-soft) var(--card-opacity),
+        transparent));
+}
+
+/* ===== RESPONSIVE BACKGROUND ===== */
+
+@media (max-width: 768px) {
+  .pastel-blob {
+    width: 85vw;
+  }
+
+  .blob-purple {
+    animation-duration: 25s;
+  }
+
+  .blob-pink {
+    animation-duration: 30s;
+  }
+
+  .blob-blue {
+    animation-duration: 35s;
+  }
+}
+
+/* ===== REDUCED MOTION ===== */
+
+@media (prefers-reduced-motion: reduce) {
+  .pastel-blob {
+    animation: none;
+  }
+
+  .animated-background {
+    transition: none;
+  }
+}
+
+
+/* =================================
+   OPTIMIZED SMOOTH THEME TRANSITION
+================================= */
+
+:root {
+  --theme-duration: 150ms;
+}
+
+/* ===== GLOBAL THEME TRANSITION ===== */
+
+.theme-transition-enabled body {
+  transition:
+    background-color var(--theme-duration) ease-out,
+    color var(--theme-duration) ease-out;
+}
+
+/* ===== ANIMATED PASTEL BACKGROUND ===== */
+
+.animated-background {
+  transition:
+    opacity var(--theme-duration) ease-out;
+}
+
+/* ===== HEADER ===== */
+
+.site-header {
+  transition:
+    background-color var(--theme-duration) ease-out,
+    border-color var(--theme-duration) ease-out,
+    box-shadow 0.2s ease;
+}
+
+/* Tên cá nhân trên Header */
+
+.site-header .brand {
+  transition:
+    color var(--theme-duration) ease-out;
+}
+
+/* Các mục điều hướng */
+
+.site-header .nav a {
+  transition:
+    color var(--theme-duration) ease-out,
+    background-color var(--theme-duration) ease-out;
+}
+
+/* Gạch chân điều hướng */
+
+.site-header .nav a::after {
+  transition:
+    transform 0.25s ease,
+    background-color var(--theme-duration) ease-out;
+}
+
+/* ===== THEME TOGGLE ===== */
+
+.header-actions .icon-button {
+  transition:
+    background-color var(--theme-duration) ease-out,
+    color var(--theme-duration) ease-out,
+    border-color var(--theme-duration) ease-out;
+}
+
+.header-actions .icon-button svg {
+  transition:
+    transform 0.25s ease;
+}
+
+/* ===== SCROLL PROGRESS ===== */
+
+.scroll-progress {
+  transition: none;
+}
+
+/* ===== CONTACT FORM ===== */
+
+.form-group input,
+.form-group textarea {
+  transition:
+    background-color var(--theme-duration) ease-out,
+    color var(--theme-duration) ease-out,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.form-group label {
+  transition:
+    color var(--theme-duration) ease-out;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+  transition:
+    color var(--theme-duration) ease-out;
+}
+
+/* ===== REDUCED MOTION ===== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .theme-transition-enabled body,
+  .animated-background,
+  .site-header,
+  .site-header .brand,
+  .site-header .nav a,
+  .site-header .nav a::after,
+  .header-actions .icon-button,
+  .header-actions .icon-button svg,
+  .scroll-progress,
+  .form-group input,
+  .form-group textarea,
+  .form-group label,
+  .form-group input::placeholder,
+  .form-group textarea::placeholder {
+    transition: none;
+  }
+}
+
+/* =================================
+   UPGRADED PROJECT DIALOG
+================================= */
+
+.project-dialog.upgraded-dialog {
+  width: min(720px, calc(100% - 32px));
+  max-height: 85dvh;
+  margin: auto;
+  padding: 0;
+
+  overflow-y: auto;
+  overscroll-behavior: contain;
+
+  border: 1px solid var(--line);
+  border-radius: 24px;
+
+  background: var(--surface);
+  color: var(--text);
+
+  box-shadow: 0 24px 80px #00000030;
+}
+
+.project-dialog.upgraded-dialog::backdrop {
+  background: rgba(20, 15, 35, 0.42);
+}
+
+/* Animation mở và đóng */
+
+.upgraded-dialog[open] {
+  animation: projectDialogIn 220ms ease-out both;
+}
+
+.upgraded-dialog[open].is-closing {
+  animation: projectDialogOut 160ms ease-in both;
+}
+
+@keyframes projectDialogIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes projectDialogOut {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  to {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+}
+
+/* Phần giới thiệu dự án */
+
+.dialog-banner {
+  position: relative;
+  padding: 32px;
+
+  background: linear-gradient(135deg,
+      var(--accent-soft),
+      color-mix(in srgb,
+        #ec4899 8%,
+        var(--surface)));
+
+  border-bottom: 1px solid var(--line);
+}
+
+.dialog-banner .dialog-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+}
+
+.dialog-banner .eyebrow {
+  padding-right: 45px;
+}
+
+.dialog-symbol {
+  display: grid;
+  place-items: center;
+
+  width: 85px;
+  height: 85px;
+
+  margin: 24px auto;
+
+  border-radius: 24px;
+  border: 1px solid var(--line);
+
+  color: var(--accent);
+  background: var(--surface);
+
+  box-shadow: 0 8px 25px #8b5cf620;
+}
+
+.dialog-banner h2 {
+  margin-bottom: 12px;
+  font-size: clamp(24px, 4vw, 34px);
+  font-weight: 750;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.dialog-banner p {
+  color: var(--muted);
+  line-height: 1.7;
+  margin-bottom: 18px;
+}
+
+/* Nội dung chi tiết */
+
+.dialog-details {
+  padding: 30px;
+}
+
+.detail-block {
+  margin-bottom: 24px;
+}
+
+.detail-block h3 {
+  color: var(--accent);
+  font-size: 17px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.detail-block p {
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+/* Quy trình thực hiện */
+
+.project-process {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.project-process li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  padding: 12px 16px;
+
+  background: var(--accent-soft);
+  border-radius: 12px;
+  color: var(--text);
+}
+
+.project-process li span {
+  flex-shrink: 0;
+
+  display: grid;
+  place-items: center;
+
+  width: 32px;
+  height: 32px;
+
+  border-radius: 9px;
+  background: var(--surface);
+
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 13px;
+}
+
+/* Kết quả dự án */
+
+.project-result {
+  padding: 16px 20px;
+
+  border-left: 3px solid #10b981;
+  border-radius: 8px;
+
+  background: color-mix(in srgb,
+      #10b981 10%,
+      var(--surface));
+
+  line-height: 1.7;
+}
+
+/* Thống kê GitHub */
+
+.repo-detail-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.repo-detail-stats span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  background: var(--accent-soft);
+  border-radius: 10px;
+  padding: 10px 15px;
+}
+
+/* Các nút phía dưới */
+
+.dialog-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 12px;
+
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+
+/* Responsive */
+
+@media (max-width: 600px) {
+
+  .project-dialog.upgraded-dialog {
+    width: calc(100% - 24px);
+    max-height: 90dvh;
+    border-radius: 18px;
+  }
+
+  .dialog-banner,
+  .dialog-details {
+    padding: 20px;
+  }
+
+  .dialog-symbol {
+    width: 65px;
+    height: 65px;
+  }
+
+  .dialog-footer .button {
+    flex: 1;
+    justify-content: center;
+  }
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .upgraded-dialog[open],
+  .upgraded-dialog[open].is-closing {
+    animation: none;
+  }
+}
+
+/* =================================
+   PROJECT SEARCH & SORT
+================================= */
+
+.project-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.project-controls {
+  display: flex;
+  align-items: center;
+  flex: 1 1 320px;
+  justify-content: flex-end;
+  gap: 12px;
+  min-width: 0;
+}
+
+.project-controls .search-box {
+  flex: 1 1 200px;
+  min-width: 0;
+  max-width: 320px;
+}
+
+.project-controls .search-box input {
+  width: 100%;
+  min-width: 0;
+}
+
+/* Ô sắp xếp */
+
+.project-sort {
+  min-height: 44px;
+  padding: 10px 14px;
+
+  background: var(--surface);
+  color: var(--text);
+
+  border: 1px solid var(--line);
+  border-radius: 12px;
+
+  font-family: inherit;
+  font-size: 14px;
+
+  cursor: pointer;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.project-sort:hover {
+  border-color: var(--accent);
+}
+
+.project-sort:focus-visible {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.project-sort option {
+  background: var(--surface);
+  color: var(--text);
+}
+
+.dark .project-sort {
+  color-scheme: dark;
+}
+
+/* Thanh hiển thị kết quả */
+
+.project-result-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+
+  margin: 14px 0 20px;
+}
+
+.project-result-bar .result-count {
+  margin: 0;
+}
+
+/* Nút đặt lại */
+
+.project-reset {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+
+  padding: 7px 12px;
+
+  background: var(--accent-soft);
+  color: var(--accent);
+
+  border: 1px solid transparent;
+  border-radius: 9px;
+
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.project-reset:hover {
+  border-color: var(--accent);
+}
+
+.project-reset svg {
+  transition: transform 0.3s ease;
+}
+
+.project-reset:hover svg {
+  transform: rotate(90deg);
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+  .project-controls {
+    width: 100%;
+    flex-basis: 100%;
+  }
+
+  .project-controls .search-box {
+    max-width: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .project-controls {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .project-controls .search-box,
+  .project-sort {
+    width: 100%;
+    flex-basis: 100%;
+  }
+}
+
+/* Reduced Motion */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .project-sort,
+  .project-reset,
+  .project-reset svg {
+    transition: none;
+  }
+
+  .project-reset:hover svg {
+    transform: none;
+  }
+}
+
+/* =================================
+   GITHUB STATISTICS DASHBOARD
+================================= */
+
+.github-dashboard {
+  margin: 24px 0 30px;
+}
+
+.github-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+/* ===== STAT CARDS ===== */
+
+.github-stat-card {
+  --stat-color: #9674ce;
+
+  position: relative;
+  min-width: 0;
+  padding: 20px;
+
+  border: 1px solid var(--line);
+  border-radius: 16px;
+
+  background: linear-gradient(145deg,
+      color-mix(in srgb,
+        var(--surface) var(--card-opacity, 84%),
+        transparent),
+      color-mix(in srgb,
+        var(--stat-color) 9%,
+        var(--surface)));
+
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.stat-purple {
+  --stat-color: #9874ce;
+}
+
+.stat-yellow {
+  --stat-color: #c79535;
+}
+
+.stat-green {
+  --stat-color: #42a78b;
+}
+
+.stat-blue {
+  --stat-color: #719ed7;
+}
+
+.github-stat-card:hover {
+  transform: translateY(-4px);
+
+  border-color: var(--stat-color);
+
+  box-shadow: 0 8px 24px color-mix(in srgb,
+      var(--stat-color) 15%,
+      transparent);
+}
+
+.github-stat-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.github-stat-icon {
+  display: grid;
+  place-items: center;
+
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+
+  background: color-mix(in srgb,
+      var(--stat-color) 15%,
+      transparent);
+
+  color: var(--stat-color);
+  border-radius: 12px;
+}
+
+.github-stat-top strong {
+  color: var(--stat-color);
+
+  font-size: clamp(24px, 3vw, 34px);
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.github-stat-label {
+  display: block;
+
+  margin-top: 18px;
+
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* ===== LANGUAGE PANEL ===== */
+
+.github-language-panel {
+  margin-top: 18px;
+  padding: 24px;
+
+  border: 1px solid var(--line);
+  border-radius: 18px;
+
+  background: color-mix(in srgb,
+      var(--surface) var(--card-opacity, 84%),
+      transparent);
+}
+
+.github-language-panel h3 {
+  color: var(--text);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.github-language-description {
+  margin-top: 6px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* Thanh biểu đồ */
+
+.github-language-bar {
+  display: flex;
+
+  height: 12px;
+  margin: 22px 0;
+
+  border-radius: 20px;
+  overflow: hidden;
+
+  background: var(--accent-soft);
+}
+
+.github-language-bar>div {
+  height: 100%;
+}
+
+/* Danh sách ngôn ngữ */
+
+.github-language-list {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap: 12px 24px;
+}
+
+.github-language-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+
+  font-size: 13px;
+}
+
+.language-dot {
+  width: 10px;
+  height: 10px;
+
+  flex-shrink: 0;
+  border-radius: 50%;
+}
+
+.language-name {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  color: var(--text);
+}
+
+.language-percent {
+  flex-shrink: 0;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ===== REPOSITORY HEADING ===== */
+
+.github-repo-heading {
+  color: var(--accent);
+
+  font-size: 20px;
+  font-weight: 700;
+
+  margin: 25px 0 16px;
+}
+
+.github-stats-note {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 12px;
+}
+
+/* ===== DARK MODE ===== */
+
+.dark .stat-purple {
+  --stat-color: #c4b5fd;
+}
+
+.dark .stat-yellow {
+  --stat-color: #e8c477;
+}
+
+.dark .stat-green {
+  --stat-color: #86d4b8;
+}
+
+.dark .stat-blue {
+  --stat-color: #93baf0;
+}
+
+/* ===== RESPONSIVE ===== */
+
+@media (max-width: 900px) {
+  .github-stats-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .github-language-list {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .github-stats-grid {
+    gap: 10px;
+  }
+
+  .github-stat-card {
+    padding: 14px;
+  }
+
+  .github-stat-icon {
+    width: 35px;
+    height: 35px;
+  }
+
+  .github-stat-top strong {
+    font-size: 24px;
+  }
+
+  .github-stat-label {
+    font-size: 12px;
+  }
+
+  .github-language-panel {
+    padding: 18px;
+  }
+
+  .github-language-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ===== REDUCED MOTION ===== */
+
+@media (prefers-reduced-motion: reduce) {
+  .github-stat-card {
+    transition: none;
+  }
+
+  .github-stat-card:hover {
+    transform: none;
+  }
+}
+
+/* =================================
+   GITHUB REPOSITORY SEARCH
+================================= */
+
+.github-repo-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+
+  gap: 16px;
+  margin: 26px 0 14px;
+}
+
+.github-repo-toolbar .github-repo-heading {
+  margin: 0;
+}
+
+/* ===== SEARCH BOX ===== */
+
+.repo-search-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  width: 320px;
+  max-width: 100%;
+  min-height: 44px;
+
+  padding: 10px 14px;
+
+  border: 1px solid var(--line);
+  border-radius: 12px;
+
+  background: var(--surface);
+  color: var(--accent);
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.repo-search-box:hover {
+  border-color: var(--accent);
+}
+
+.repo-search-box:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.repo-search-box>svg {
+  flex-shrink: 0;
+}
+
+.repo-search-box input {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+
+  padding: 0;
+
+  border: none;
+  outline: none;
+
+  background: transparent;
+  color: var(--text);
+
+  font-family: inherit;
+  font-size: 14px;
+}
+
+.repo-search-box input::placeholder {
+  color: var(--muted);
+}
+
+.repo-search-box input::-webkit-search-cancel-button {
+  appearance: none;
+}
+
+/* ===== CLEAR SEARCH ===== */
+
+.repo-search-clear {
+  display: grid;
+  place-items: center;
+
+  width: 25px;
+  height: 25px;
+
+  flex-shrink: 0;
+
+  border: none;
+  border-radius: 6px;
+
+  color: var(--muted);
+  background: transparent;
+
+  cursor: pointer;
+}
+
+.repo-search-clear:hover {
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+/* ===== RESULT BAR ===== */
+
+.repo-result-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.repo-result-bar .result-count {
+  margin: 0;
+}
+
+/* ===== EMPTY SEARCH RESULT ===== */
+
+.repo-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  gap: 12px;
+  padding: 40px 20px;
+
+  border: 1px dashed var(--line);
+  border-radius: 18px;
+
+  background: color-mix(in srgb,
+      var(--surface) 75%,
+      transparent);
+
+  text-align: center;
+}
+
+.repo-empty-icon {
+  display: grid;
+  place-items: center;
+
+  width: 65px;
+  height: 65px;
+
+  color: var(--accent);
+  background: var(--accent-soft);
+
+  border-radius: 18px;
+}
+
+.repo-empty h3 {
+  font-size: 18px;
+  color: var(--text);
+  font-weight: 700;
+}
+
+.repo-empty p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* ===== LOAD MORE ===== */
+
+.repo-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+
+  gap: 12px;
+  margin-top: 25px;
+
+  text-align: center;
+}
+
+.repo-pagination p {
+  flex-basis: 100%;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.repo-pagination .button {
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.repo-pagination .button:hover {
+  transform: translateY(-2px);
+}
+
+/* ===== PREVENT TEXT OVERFLOW ===== */
+
+.repo-card h3,
+.repo-card p {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* ===== RESPONSIVE ===== */
+
+@media (max-width: 600px) {
+
+  .github-repo-toolbar {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .repo-search-box {
+    width: 100%;
+  }
+
+  .repo-pagination .button {
+    justify-content: center;
+  }
+}
+
+/* ===== REDUCED MOTION ===== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .repo-search-box,
+  .repo-pagination .button {
+    transition: none;
+  }
+
+  .repo-pagination .button:hover {
+    transform: none;
+  }
+}
+
+/* =================================
+   GITHUB DASHBOARD - FINAL UPGRADE
+================================= */
+
+/* ===== NEW STAT CARDS ===== */
+
+.stat-pink {
+  --stat-color: #cf8eb9;
+}
+
+.dark .stat-pink {
+  --stat-color: #edb5dc;
+}
+
+.github-stat-description {
+  margin-top: 6px;
+
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.github-stat-label {
+  overflow-wrap: anywhere;
+}
+
+/* ===== SEARCH AND FILTER TOOLBAR ===== */
+
+.github-repo-toolbar {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 16px;
+}
+
+.repo-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+}
+
+.repo-controls .repo-search-box {
+  flex: 1 1 260px;
+  width: auto;
+  max-width: none;
+  min-width: 0;
+}
+
+/* ===== LANGUAGE AND SORT SELECT ===== */
+
+.repo-select {
+  flex: 0 1 auto;
+
+  min-width: 160px;
+  min-height: 44px;
+
+  padding: 10px 14px;
+
+  border: 1px solid var(--line);
+  border-radius: 12px;
+
+  background: var(--surface);
+  color: var(--text);
+
+  font-family: inherit;
+  font-size: 14px;
+
+  cursor: pointer;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.repo-select:hover {
+  border-color: var(--accent);
+}
+
+.repo-select:focus-visible {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.repo-select option {
+  background: var(--surface);
+  color: var(--text);
+}
+
+.dark .repo-select {
+  color-scheme: dark;
+}
+
+/* ===== PUBLIC LABEL ===== */
+
+.repo-visibility {
+  display: inline-flex;
+  align-items: center;
+
+  padding: 4px 10px;
+
+  border: 1px solid var(--line);
+  border-radius: 20px;
+
+  background: var(--accent-soft);
+  color: var(--accent);
+
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* ===== REPOSITORY DATE INFO ===== */
+
+.repo-date-info {
+  display: flex;
+  flex-direction: column;
+
+  gap: 8px;
+  margin: 14px 0;
+
+  padding: 12px;
+
+  background: color-mix(in srgb,
+      var(--accent-soft) 55%,
+      transparent);
+
+  border-radius: 10px;
+}
+
+.repo-date-info>div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  flex-wrap: wrap;
+  gap: 6px;
+
+  font-size: 12px;
+}
+
+.repo-date-info span {
+  color: var(--muted);
+}
+
+.repo-date-info strong {
+  color: var(--text);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ===== REPOSITORY DIALOG ===== */
+
+.repo-detail-info {
+  display: flex;
+  flex-direction: column;
+
+  gap: 10px;
+}
+
+.repo-detail-info>div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  flex-wrap: wrap;
+  gap: 10px;
+
+  padding: 14px 16px;
+
+  background: var(--accent-soft);
+  border-radius: 10px;
+}
+
+.repo-detail-info span {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.repo-detail-info strong {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+/* ===== PREVENT OVERFLOW ===== */
+
+.repo-card {
+  min-width: 0;
+}
+
+.repo-card h3,
+.repo-card p {
+  overflow-wrap: anywhere;
+}
+
+.repo-bottom {
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* ===== RESPONSIVE ===== */
+
+@media (max-width: 900px) {
+
+  .repo-controls .repo-search-box {
+    flex-basis: 100%;
+  }
+
+  .repo-select {
+    flex: 1;
+    min-width: 0;
+  }
+
+}
+
+@media (max-width: 480px) {
+
+  .repo-controls {
+    gap: 10px;
+  }
+
+  .repo-select {
+    flex-basis: 100%;
+    width: 100%;
+  }
+
+  .github-stat-description {
+    font-size: 11px;
+  }
+
+  .repo-date-info {
+    padding: 10px;
+  }
+
+  .repo-detail-info>div {
+    padding: 12px;
+  }
+
+}
+
+/* ===== REDUCED MOTION ===== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .repo-select {
+    transition: none;
+  }
+
+}
+
+/* =================================
+   COLOR INTENSITY CONTROL
+================================= */
+
+/* ===== BACKGROUND INTENSITY ===== */
+
+.animated-background {
+  opacity: var(--pastel-user-intensity,
+      0.55);
+
+  transition: opacity 80ms linear;
+}
+
+/* Dark Mode giữ màu nền nhẹ hơn */
+
+.dark .animated-background {
+  opacity: calc(var(--pastel-user-intensity, 0.55) * 0.7);
+}
+
+/* ===== CONTROL WRAPPER ===== */
+
+.color-intensity {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.intensity-toggle.active {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+/* ===== POPUP PANEL ===== */
+
+.intensity-panel {
+  position: absolute;
+
+  top: calc(100% + 14px);
+  right: 0;
+  z-index: 100;
+
+  width: 260px;
+  max-width: calc(100vw - 32px);
+
+  padding: 18px;
+
+  border: 1px solid var(--line);
+  border-radius: 16px;
+
+  background: var(--surface);
+  color: var(--text);
+
+  box-shadow: 0 10px 30px #8b5cf625;
+
+  animation: intensityPanelIn 150ms ease-out;
+}
+
+@keyframes intensityPanelIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ===== PANEL HEADING ===== */
+
+.intensity-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.intensity-heading label {
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.intensity-heading strong {
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ===== RANGE SLIDER ===== */
+
+.intensity-range {
+  display: block;
+
+  width: 100%;
+  height: 20px;
+
+  margin: 0;
+
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.intensity-labels {
+  display: flex;
+  justify-content: space-between;
+
+  margin-top: 5px;
+
+  color: var(--muted);
+  font-size: 11px;
+}
+
+/* ===== COLOR PREVIEW ===== */
+
+.intensity-preview {
+  display: flex;
+
+  height: 9px;
+  margin: 16px 0;
+
+  border-radius: 20px;
+  overflow: hidden;
+
+  opacity: var(--pastel-user-intensity, 0.55);
+}
+
+.intensity-preview span {
+  flex: 1;
+}
+
+.intensity-preview span:nth-child(1) {
+  background: var(--pastel-purple);
+}
+
+.intensity-preview span:nth-child(2) {
+  background: var(--pastel-pink);
+}
+
+.intensity-preview span:nth-child(3) {
+  background: var(--pastel-blue);
+}
+
+/* ===== RESET BUTTON ===== */
+
+.intensity-reset {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 7px;
+  width: 100%;
+
+  padding: 9px 12px;
+
+  border: 1px solid var(--line);
+  border-radius: 9px;
+
+  background: var(--accent-soft);
+  color: var(--accent);
+
+  font-size: 12px;
+  font-weight: 500;
+
+  cursor: pointer;
+
+  transition: border-color 150ms ease;
+}
+
+.intensity-reset:hover {
+  border-color: var(--accent);
+}
+
+/* ===== DARK MODE ===== */
+
+.dark .intensity-panel {
+  box-shadow: 0 10px 30px #00000030;
+}
+
+.dark .intensity-range {
+  color-scheme: dark;
+}
+
+/* ===== RESPONSIVE ===== */
+
+@media (max-width: 600px) {
+
+  .intensity-panel {
+    width: 235px;
+    padding: 15px;
+  }
+
+}
+
+/* ===== REDUCED MOTION ===== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .animated-background,
+  .intensity-reset {
+    transition: none;
+  }
+
+  .intensity-panel {
+    animation: none;
+  }
+
+}
+
+/* =================================
+   FLOATING PASTEL HEADER
+================================= */
+
+.site-header {
+  position: sticky;
+  top: 12px;
+  z-index: 50;
+
+  width: min(1240px, calc(100% - 40px));
+
+  margin: 12px auto 0;
+
+  border: 1px solid #ded4ee;
+  border-radius: 22px;
+
+  background: #fcfaff;
+
+  box-shadow:
+    0 4px 12px #8b5cf609,
+    0 10px 30px #8b5cf610;
+
+  overflow: visible;
+
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+/* ===== HEADER BRAND ===== */
+
+.site-header .brand {
+  color: var(--nav-color, #8b75be);
+  font-weight: 700;
+  letter-spacing: -0.4px;
+
+  transition: color 150ms ease;
+}
+
+/* ===== NAVIGATION ===== */
+
+.site-header .nav {
+  gap: 5px;
+}
+
+.site-header .nav a {
+  padding: 9px 13px;
+
+  border-radius: 10px;
+
+  color: var(--nav-color, #8b75be);
+
+  transition:
+    color 150ms ease,
+    background-color 150ms ease;
+}
+
+/* Hover */
+
+.site-header .nav a:hover {
+  background: #eee9f7;
+  color: #8065b1;
+}
+
+/* Active section */
+
+.site-header .nav a.active,
+.site-header .nav a[aria-current="location"] {
+  background: #eae2f5;
+  color: #8065b1;
+  font-weight: 600;
+}
+
+/* Gạch chân điều hướng */
+
+.site-header .nav a::after {
+  border-radius: 10px;
+}
+
+/* ===== HEADER ACTIONS ===== */
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.site-header .icon-button {
+  width: 40px;
+  height: 40px;
+
+  border: 1px solid #e5dcef;
+  border-radius: 12px;
+
+  background: #f2edf9;
+  color: var(--nav-color, #8b75be);
+
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    transform 150ms ease;
+}
+
+.site-header .icon-button:hover {
+  background: #e8def5;
+  border-color: #c9b6e8;
+
+  transform: translateY(-2px);
+}
+
+.site-header .icon-button:active {
+  transform: scale(0.95);
+}
+
+/* ===== SCROLL PROGRESS ===== */
+
+.site-header .scroll-progress {
+  height: 3px;
+
+  border-radius: 20px;
+
+  background: linear-gradient(90deg,
+      #a78bfa,
+      #c084fc,
+      #f0a8d5);
+
+  transition: none;
+}
+
+/* ===== COLOR INTENSITY PANEL ===== */
+
+.site-header .intensity-panel {
+  border-radius: 18px;
+
+  box-shadow:
+    0 8px 24px #8b5cf615;
+}
+
+/* ===== DARK MODE ===== */
+
+.dark .site-header {
+  background: #252332;
+  border-color: #494057;
+
+  box-shadow:
+    0 4px 12px #00000015,
+    0 10px 30px #00000020;
+}
+
+.dark .site-header .nav a:hover {
+  background: #393147;
+  color: #d4c4f1;
+}
+
+.dark .site-header .nav a.active,
+.dark .site-header .nav a[aria-current="location"] {
+  background: #40354f;
+  color: #d4c4f1;
+}
+
+.dark .site-header .icon-button {
+  background: #342c43;
+  border-color: #494057;
+  color: #c4b5fd;
+}
+
+.dark .site-header .icon-button:hover {
+  background: #443654;
+  border-color: #8069b0;
+}
+
+/* ===== SCROLL OFFSET ===== */
+
+html {
+  scroll-padding-top: 115px;
+}
+
+/* ===== TABLET ===== */
+
+@media (max-width: 1024px) {
+
+  .site-header {
+    width: calc(100% - 24px);
+    border-radius: 18px;
+  }
+
+  .site-header .nav a {
+    padding: 8px 10px;
+  }
+
+}
+
+/* ===== MOBILE ===== */
+
+@media (max-width: 768px) {
+
+  .site-header {
+    top: 8px;
+
+    width: calc(100% - 20px);
+    margin-top: 8px;
+
+    border-radius: 16px;
+  }
+
+  .header-actions {
+    gap: 5px;
+  }
+
+  .site-header .icon-button {
+    width: 36px;
+    height: 36px;
+
+    border-radius: 10px;
+  }
+
+  .site-header .nav a {
+    border-radius: 9px;
+  }
+
+  html {
+    scroll-padding-top: 100px;
+  }
+
+}
+
+/* ===== REDUCED MOTION ===== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .site-header,
+  .site-header .brand,
+  .site-header .nav a,
+  .site-header .icon-button {
+    transition: none;
+  }
+
+  .site-header .icon-button:hover,
+  .site-header .icon-button:active {
+    transform: none;
+  }
+
+}
+
+/* =================================
+   FINAL RESPONSIVE OPTIMIZATION
+================================= */
+
+/* ===== GLOBAL LAYOUT ===== */
+
+.container {
+  width: 100%;
+  max-width: 1240px;
+  padding-inline: 24px;
+  margin-inline: auto;
+  box-sizing: border-box;
+}
+
+.hero-copy,
+.hero-visual,
+.profile-panel,
+.project-card,
+.skill-card,
+.repo-card,
+.github-stat-card,
+.github-language-panel,
+.contact-form {
+  min-width: 0;
+}
+
+/* Prevent text overflow */
+
+.project-card h3,
+.project-card p,
+.skill-card h3,
+.skill-card p,
+.repo-card h3,
+.repo-card p,
+.profile-info {
+  overflow-wrap: anywhere;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* ===== DESKTOP GRID ===== */
+
+.project-grid,
+.skills-grid,
+.repo-grid {
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+}
+
+/* ===== SMALL LAPTOP ===== */
+
+@media (max-width: 1100px) {
+
+  .container {
+    padding-inline: 24px;
+  }
+
+  .project-grid,
+  .skills-grid,
+  .repo-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .hero {
+    gap: 24px;
+  }
+
+}
+
+/* ===== TABLET ===== */
+
+@media (max-width: 900px) {
+
+  .container {
+    padding-inline: 20px;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+    flex-direction: column;
+    gap: 30px;
+  }
+
+  .hero-copy,
+  .hero-visual {
+    width: 100%;
+  }
+
+  .profile-panel {
+    width: 100%;
+    max-width: 480px;
+    margin-inline: auto;
+  }
+
+  .github-stats-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .project-controls,
+  .repo-controls {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .footer-inner {
+    flex-wrap: wrap;
+    justify-content: center;
+    text-align: center;
+    gap: 12px;
+  }
+
+}
+
+/* ===== MOBILE ===== */
+
+@media (max-width: 600px) {
+
+  .container {
+    padding-inline: 16px;
+  }
+
+  .section {
+    padding-block: 36px;
+  }
+
+  .hero {
+    gap: 24px;
+  }
+
+  .hero-copy h1 {
+    font-size: clamp(30px, 8vw, 44px);
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+  }
+
+  .section-heading h2 {
+    font-size: clamp(23px, 6vw, 30px);
+    line-height: 1.35;
+  }
+
+  .section-heading p {
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  /* Single column cards */
+
+  .project-grid,
+  .skills-grid,
+  .repo-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  /* Filters */
+
+  .filter-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+
+  .filter-button {
+    font-size: 12px;
+    padding: 7px 11px;
+  }
+
+  .project-controls,
+  .repo-controls {
+    flex-wrap: wrap;
+  }
+
+  .project-controls .search-box,
+  .repo-controls .repo-search-box,
+  .project-sort,
+  .repo-select {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    flex-basis: 100%;
+  }
+
+  /* Project and repository tags */
+
+  .tags {
+    flex-wrap: wrap;
+  }
+
+  .tags li {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  /* Contact form */
+
+  .contact-form {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .form-group input,
+  .form-group textarea {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+
+    font-size: 16px;
+  }
+
+  /* Footer */
+
+  .footer-inner {
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+
+  /* Floating header */
+
+  .site-header {
+    width: calc(100% - 20px);
+    border-radius: 18px;
+  }
+
+  .header-actions {
+    flex-shrink: 0;
+  }
+
+  .site-header .brand {
+    min-width: 0;
+    font-size: 14px;
+  }
+
+  /* Dialog */
+
+  .project-dialog.upgraded-dialog {
+    width: calc(100% - 24px);
+    max-width: 100%;
+    max-height: 90dvh;
+    border-radius: 18px;
+  }
+
+}
+
+/* ===== SMALL MOBILE ===== */
+
+@media (max-width: 380px) {
+
+  .container {
+    padding-inline: 12px;
+  }
+
+  .site-header {
+    width: calc(100% - 16px);
+  }
+
+  .header-actions {
+    gap: 4px;
+  }
+
+  .site-header .icon-button {
+    width: 32px;
+    height: 32px;
+  }
+
+  .github-stats-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .github-stat-card {
+    padding: 16px;
+  }
+
+  .profile-panel {
+    max-width: 100%;
+  }
+
+  .intensity-panel {
+    width: 210px;
+    max-width: calc(100vw - 40px);
+  }
+
+}
+
+/* ===== TOUCH DEVICES ===== */
+
+@media (hover: none) {
+
+  .project-card:hover,
+  .skill-card:hover,
+  .repo-card:hover,
+  .github-stat-card:hover {
+    transform: none;
+  }
+
+  .project-card::after,
+  .skill-card::after,
+  .repo-card:not(.skeleton)::after {
+    display: none;
+  }
+
+}

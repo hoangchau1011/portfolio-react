@@ -2,7 +2,7 @@
 import { profile, skills } from '../data/profile';
 import { projects } from '../data/projects';
 import Icon from './Icon';
-import profileImage from '../assets/profile.jpg';
+import profileImage from '../assets/profile.webp';
 
 export default function Hero({
     projectCount = projects.length,

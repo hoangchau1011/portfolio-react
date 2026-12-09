@@ -2,7 +2,7 @@
 import { useEffect, useState } from 'react';
 import ThemeToggle from './ThemeToggle';
 import Icon from './Icon';
-
+import ColorIntensity from './ColorIntensity';
 const links = [
     ['about', 'Giới thiệu'],
     ['projects', 'Dự án'],
@@ -136,7 +136,7 @@ export default function Header() {
                 </nav>
 
                 <div className="header-actions">
-
+                    <ColorIntensity />
                     <ThemeToggle />
 
                     <button
